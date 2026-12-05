@@ -11,6 +11,44 @@
 </head>
 <body>
 
+<div id="preloader" aria-hidden="true">
+  <img class="preloader-logo" src="img/logo.png" alt="">
+
+  <svg class="strike-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="strikeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#C8DAFF"/>
+        <stop offset="45%"  stop-color="#5B8CFF"/>
+        <stop offset="100%" stop-color="#3A68E0"/>
+      </linearGradient>
+      <filter id="strikeGlow" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="9" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <path class="strike-bolt strike-halo"
+      d="M 1055,-25 L 685,388 L 855,428 L 498,935"
+      fill="none" stroke="#5B8CFF" stroke-width="34"
+      stroke-linejoin="miter" stroke-linecap="butt"/>
+
+    <path class="strike-bolt" filter="url(#strikeGlow)"
+      d="M 1055,-25 L 685,388 L 855,428 L 498,935"
+      fill="none" stroke="url(#strikeGrad)" stroke-width="6"
+      stroke-linejoin="miter" stroke-linecap="butt"/>
+
+    <path class="strike-bolt"
+      d="M 1055,-25 L 685,388 L 855,428 L 498,935"
+      fill="none" stroke="#FFFFFF" stroke-width="1.1"
+      stroke-linejoin="miter" opacity="0.5"/>
+  </svg>
+
+  <div class="strike-flash"></div>
+</div>
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- Top anchor, used by the logo for "back to top" -->
@@ -19,10 +57,7 @@
 <header class="site-header" id="site-header">
   <div class="header-inner">
     <a href="#top" class="logo-lockup" aria-label="ThunderRift Studio — Back to top">
-      <img src="img/logo.png" alt="" class="logo-mark" width="36" height="36">
-      <span class="logo-text">
-        <span class="logo-word">THUNDER<span class="accent"> RIFT STUDIO</span></span>
-      </span>
+      <img src="img/studio1.png" alt="ThunderRift Studio" class="logo-mark">
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
@@ -53,40 +88,6 @@
       <source src="img/hero-bg.mp4" type="video/mp4">
     </video>
     <div class="hero-video-overlay" aria-hidden="true"></div>
-
-    <div class="hero-bg" aria-hidden="true">
-      <svg class="rift-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stop-color="#C8DAFF"/>
-            <stop offset="45%"  stop-color="#5B8CFF"/>
-            <stop offset="100%" stop-color="#3A68E0"/>
-          </linearGradient>
-          <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="8" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-
-        <path class="bolt-halo"
-          d="M 1055,-25 L 685,388 L 855,428 L 498,935"
-          fill="none" stroke="#5B8CFF" stroke-width="32"
-          stroke-linejoin="miter" stroke-linecap="butt"/>
-
-        <path class="bolt-core" filter="url(#glow)"
-          d="M 1055,-25 L 685,388 L 855,428 L 498,935"
-          fill="none" stroke="url(#boltGrad)" stroke-width="5.5"
-          stroke-linejoin="miter" stroke-linecap="butt"/>
-
-        <path class="bolt-shine"
-          d="M 1055,-25 L 685,388 L 855,428 L 498,935"
-          fill="none" stroke="#FFFFFF" stroke-width="0.9"
-          stroke-linejoin="miter" opacity="0.45"/>
-      </svg>
-    </div>
 
     <div class="hero-content">
       <p class="eyebrow">Independent French Game Studio · Founded in 2024</p>
@@ -217,7 +218,6 @@ No affiliation or endorsement is implied.</p>
   </div>
 </footer>
 
-<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
 
 <script src="js/script.js"></script>
 </body>

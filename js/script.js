@@ -2,15 +2,23 @@
 // THUNDERRIFT STUDIO - All rights reserved.
 // ============================================================
 
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('loaded');
+      preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+    }, 2650);
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const header = document.getElementById('site-header');
-  const backToTop = document.getElementById('backToTop');
 
   const onScroll = () => {
     const scrolled = window.scrollY > 40;
     header.classList.toggle('scrolled', scrolled);
-    backToTop.classList.toggle('visible', window.scrollY > 600);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
