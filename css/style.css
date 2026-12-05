@@ -670,11 +670,15 @@ button { font-family: inherit; }
 /* Page Abriph */
 .abriph-banner {
   width: 100%;
-  max-height: 480px;
-  object-fit: cover;
+  max-height: 620px;
+  object-fit: contain;
   object-position: center;
   display: block;
+  margin-top: 84px;
   border-bottom: 1px solid var(--line);
+}
+.abriph-banner + .page-hero {
+  padding-top: calc(var(--section-pad) - 2rem);
 }
 
 .abriph-title {
